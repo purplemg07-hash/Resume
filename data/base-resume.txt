@@ -1,0 +1,31 @@
+Your Name
+Senior Software Engineer
+Email: your.email@example.com | Phone: (123) 456-7890 | LinkedIn: linkedin.com/in/yourprofile
+
+SUMMARY
+Results-driven software engineer with 7+ years of experience in developing scalable applications
+and leading technical initiatives. Proven track record of delivering high-impact projects and
+mentoring junior developers.
+
+EXPERIENCE
+Jefferies - Senior Software Engineer
+Jan 2020 - Present
+- Led development of trading platform serving 500+ daily active users
+- Architected microservices reducing system latency by 40%
+- Mentored team of 5 junior developers
+
+Samsung Techwin - Software Engineer
+Mar 2017 - Dec 2019
+- Developed embedded systems for IoT devices
+- Implemented CI/CD pipelines reducing deployment time by 60%
+
+EDUCATION
+Princeton University
+Bachelor of Science in Computer Science
+Graduation: 2017
+
+SKILLS
+Programming: Python, JavaScript, TypeScript, Java, C++
+Cloud: AWS, GCP, Docker, Kubernetes
+Database: PostgreSQL, MongoDB, Redis
+Tools: Git, JIRA, Jenkins

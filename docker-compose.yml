@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  # ATS API Server (포트 8003)
+  ats-api:
+    build:
+      context: ./ats_api
+      dockerfile: Dockerfile
+    container_name: resume-ats-api
+    ports:
+      - "8003:8003"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8003/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - resume-network
+
+  # Resume Optimizer Service (포트 3002)
+  resume-optimizer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: resume-optimizer
+    ports:
+      - "3002:3002"
+    environment:
+      - PORT=3002
+      - ATS_API_URL=${ATS_API_URL:-http://ats-api:8003}
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY}
+      - DEEPSEEK_MODEL=${DEEPSEEK_MODEL:-deepseek-chat}
+      - BASE_RESUME_PATH=/app/data/base-resume.txt
+      - OUTPUT_RESUME_DIR=/app/data/resume
+    volumes:
+      - ./data:/app/data
+      - /root/Resume/fonts:/app/fonts
+      - /root/Easy_Apply/resume:/app/data/resume
+    restart: unless-stopped
+    depends_on:
+      - ats-api
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:3002/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - resume-network
+
+networks:
+  resume-network:
+    driver: bridge
